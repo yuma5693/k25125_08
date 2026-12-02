@@ -29,8 +29,23 @@ def janken_play():
     # プレイヤーの手を取得
     hand = request.form.get("hand", None)
 
-    # CPUの手をランダムに決定
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 手が未選択の場合はグーにする
+    if hand is None:
+        hand = "rock"
+
+    # 接待モードの確認
+    is_settai = request.form.get("is_settai")
+
+    # CPUの手を決定
+    if is_settai == "on":
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        else:
+            cpu = "rock"
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     # 勝敗判定
     if hand == cpu:
