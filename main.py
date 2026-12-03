@@ -1,6 +1,7 @@
 
 from flask import Flask, request, render_template
 import random
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -78,6 +79,71 @@ def janken_play():
         name=name,
         hand=hand,
         cpu=cpu
+    )
+
+
+# 4. 占いアプリの入力画面
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 5. 占いの結果表示
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+
+    # 名前と生年月日を取得
+    name = request.form.get("name", "")
+    birthday_str = request.form.get("birthday", "")
+
+    # 名前の前後の空白を取り除く
+    name = name.strip()
+
+    # 入力不備の場合
+    if not name or not birthday_str:
+        rank = 1
+        message = "入力不備で占えませんでした"
+
+    else:
+        try:
+            # 今日の日付を整数に変換
+            today_int = int(datetime.now().strftime("%Y%m%d"))
+
+            # 生年月日を整数に変換
+            birth_int = int(
+                datetime.strptime(
+                    birthday_str, "%Y-%m-%d"
+                ).strftime("%Y%m%d")
+            )
+
+            # 日付の差を計算
+            diff = abs(today_int - birth_int)
+
+            # 占いの順位を計算
+            index = (diff * len(name)) % 5
+            rank = [5, 1, 3, 2, 4][index]
+
+            # 順位ごとのメッセージ
+            fortune_messages = {
+                5: "最高の一日になりそうです！",
+                4: "良いことがありそうです。積極的に行動しましょう。",
+                3: "平穏な一日です。いつも通り過ごしましょう。",
+                2: "少し注意が必要な日です。忘れ物に気をつけましょう。",
+                1: "今日は無理をせず、ゆっくり過ごしましょう。"
+            }
+
+            message = fortune_messages[rank]
+
+        except ValueError:
+            # 不正な日付の場合
+            rank = 1
+            message = "入力不備で占えませんでした"
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        rank=rank,
+        message=message
     )
 
 
