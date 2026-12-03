@@ -4,12 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>第8回課題</title>
+    <title>アプリケーション一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='janken.css') }}">
 </head>
 <body>
-    <h1>K25125 - 第8回課題</h1>
-    <ol>
-        <li><a href="/janken">じゃんけんゲーム</a></li>
-    </ol>
+    <main>
+        <h1>アプリケーション一覧</h1>
+
+        <p>
+            <a href="/janken">
+                <button type="button">じゃんけんアプリ</button>
+            </a>
+        </p>
+
+        <p>
+            <a href="/uranai">
+                <button type="button">占いアプリ</button>
+            </a>
+        </p>
+    </main>
 </body>
 </html>
+
